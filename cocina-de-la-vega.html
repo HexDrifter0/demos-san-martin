@@ -30,7 +30,15 @@ a{color:inherit;text-decoration:none}
 /* hero */
 .hero{position:relative;min-height:min(88svh,820px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;isolation:isolate}
 .hero picture,.hero>img{position:absolute;inset:0;z-index:-2}
-.hero img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 14s ease-out forwards}
+.hero img{width:100%;height:100%;object-fit:cover}
+.fx-kb .hero img{transform:scale(1.06);animation:kb 14s ease-out forwards}
+.fxm{overflow:hidden;background:var(--brand);color:var(--brandInk);padding:14px 0;border-block:1px solid rgba(255,255,255,.08)}
+.fxm div{display:flex;gap:44px;width:max-content;animation:mq 32s linear infinite;font-family:var(--fd);font-size:20px;white-space:nowrap}
+.fxm span:after{content:"✦";margin-left:44px;color:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@supports (animation-timeline:view()){.fx-zoom .feature img{animation:zm linear both;animation-timeline:view();animation-range:entry 0% cover 60%}}
+@keyframes zm{from{transform:scale(1.22)}to{transform:scale(1)}}
+.fx-split h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes kb{to{transform:scale(1)}}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.78) 100%)}
 .hero .wrap{width:100%;padding-bottom:clamp(40px,7vw,84px);padding-top:120px}
@@ -132,9 +140,11 @@ footer p{opacity:.7;max-width:60ch}
 @media (prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important}
  .rise,.reveal{opacity:1;transform:none}
- .hero img{transform:none}
+ .hero img,.feature img{transform:none!important}
+ .fx-split h1 .w{opacity:1;transform:none}
+ .fxm div{animation:none!important;flex-wrap:wrap;width:auto;padding:0 20px}
 }
-</style></head><body>
+</style></head><body class="fx-kb">
 <div class="demo"><b>Demo</b> preparada por HexDrifter · No es la web oficial de Cocina de la Vega</div>
 <nav class="nav"><div class="wrap"><a class="logo" href="#top">Cocina de la Vega</a>
 <div class="links"><a href="#carta">Carta</a><a href="#casa">La casa</a><a href="#visita">Horario</a><a href="#visita">Cómo llegar</a></div>
@@ -175,5 +185,8 @@ if(H[d]===null&&!r){tx.textContent="Hoy: consultar horario"}else if(r){st.classL
 var mb=document.querySelector(".mbar"),hero=document.querySelector(".hero");function tg(){mb.classList.toggle("on",hero.getBoundingClientRect().bottom<80)}addEventListener("scroll",tg,{passive:true});tg();
 document.querySelectorAll("tr[data-d]").forEach(function(tr){if(tr.dataset.d.split(",").indexOf(String(d))>-1)tr.classList.add("today")});
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)})}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})}
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(document.body.classList.contains("fx-split")&&!RM){var h=document.querySelector(".hero h1"),k=0;(function wr(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(/^\s+$/.test(t)||!t){f.appendChild(document.createTextNode(t))}else{var sp=document.createElement("span");sp.className="w";sp.style.animationDelay=(k++*70)+"ms";sp.textContent=t;f.appendChild(sp)}});n.replaceChild(f,c)}else wr(c)})})(h)}
+if(document.body.classList.contains("fx-count")&&!RM&&"IntersectionObserver"in window){[].slice.call(document.querySelectorAll(".fact strong"),0,2).forEach(function(el){var t=el.textContent,m=t.match(/[\d.,]+/);if(!m)return;var dec=m[0].indexOf(",")>-1,v=parseFloat(m[0].replace(/\./g,"").replace(",","."));var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();var t0=performance.now();(function f(n){var q=Math.min(1,(n-t0)/1400),e2=1-Math.pow(1-q,3),x=v*e2;el.textContent=t.replace(m[0],dec?x.toFixed(1).replace(".",","):Math.round(x).toLocaleString("es-ES"));if(q<1)requestAnimationFrame(f);else el.textContent=t})(t0)});o.observe(el)})}
 })();
 </script></body></html>
