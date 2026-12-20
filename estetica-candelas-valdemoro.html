@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><title>Centro Estética Candelas · Centro de estética en Valdemoro</title>
+<script>document.documentElement.classList.add("js")</script><meta name="robots" content="noindex,nofollow"><title>Centro Estética Candelas · Centro de estética en Valdemoro</title>
 <meta name="description" content="Depilación, limpieza facial y tratamientos con trato personal y precios justos, en Valdemoro. Con cita previa."><meta name="theme-color" content="#3b2f4a">
 <meta property="og:title" content="Centro Estética Candelas"><meta property="og:description" content="Depilación, limpieza facial y tratamientos con trato personal y precios justos, en Valdemoro. Con cita previa."><meta property="og:image" content="https://hexdrifter0.github.io/demos-san-martin/img/candelas-hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +46,7 @@ footer p{opacity:.75;max-width:60ch}
 footer b{font-family:var(--fd);font-size:22px;display:block;margin-bottom:4px}
 @media (min-width:861px){footer{padding-bottom:44px}}
 @media (max-width:600px){.form .row{grid-template-columns:1fr}}
+html:not(.js) .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:10px;padding:10px;border-radius:18px;background:var(--brand);box-shadow:0 16px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s}
 .mbar.on{transform:none}.mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:15px}.mbar .ghost{color:var(--brandInk)}
@@ -73,7 +74,8 @@ function inR(day,min){var iv=H[day];if(!iv)return null;for(var i=0;i<iv.length;i
 var r=inR(d,m),r2=inR((d+6)%7,m+1440);if(!r&&r2)r=r2;
 document.querySelectorAll(".st").forEach(function(st){var tx=st.querySelector("span:last-child");if(H[d]===null&&!r){tx.textContent="Hoy: consultar horario"}else if(r){st.classList.add("open");tx.textContent="Abierto ahora, hasta las "+r}else{st.classList.add("closed");tx.textContent="Cerrado ahora"}});
 document.querySelectorAll("tr[data-d]").forEach(function(tr){if(tr.dataset.d.split(",").indexOf(String(d))>-1)tr.classList.add("today")});
-document.querySelectorAll("form[data-wa]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var t=f.dataset.intro+"\n";f.querySelectorAll("[name]").forEach(function(el){if(el.value)t+="· "+el.name+": "+el.value+"\n"});window.open("https://wa.me/"+f.dataset.wa+"?text="+encodeURIComponent(t),"_blank","noopener")})});
+document.querySelectorAll("form[data-tel]").forEach(function(f){f.querySelectorAll("button svg").forEach(function(v){v.remove()});var b=f.querySelector("button");b.textContent="Enviar petición";var p=document.createElement("p");p.className="note";p.textContent="Demo: en la web final la petición os llegaría por WhatsApp o email. Ahora se abre una llamada.";f.appendChild(p)});
+document.querySelectorAll("form[data-wa]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();if(f.dataset.tel){location.href="tel:"+f.dataset.tel;return}var t=f.dataset.intro+"\n";f.querySelectorAll("[name]").forEach(function(el){if(el.value)t+="· "+el.name+": "+el.value+"\n"});window.open("https://wa.me/"+f.dataset.wa+"?text="+encodeURIComponent(t),"_blank","noopener")})});
 document.querySelectorAll("[data-tabs]").forEach(function(g){var bs=g.querySelectorAll("[role=tab]"),ps=g.querySelectorAll("[role=tabpanel]");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x,j){x.setAttribute("aria-selected",i==j);ps[j].hidden=i!=j})})})});
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}else document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
 var mb=document.querySelector(".mbar");if(mb){function tg(){mb.classList.toggle("on",scrollY>window.innerHeight*.6)}addEventListener("scroll",tg,{passive:true});tg()}
