@@ -86,4 +86,151 @@ document.querySelectorAll("[data-tabs]").forEach(function(g){var bs=g.querySelec
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}else document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
 var mb=document.querySelector(".mbar");if(mb){function tg(){mb.classList.toggle("on",scrollY>window.innerHeight*.6)}addEventListener("scroll",tg,{passive:true});tg()}
 })();
-</script></body></html>
+</script><script>window.BK={"name": "El Rincón del Abuelo", "tel": "+34918275373", "wa": null, "H": [[], ["12:30-00:30"], ["12:30-00:30"], ["12:30-00:30"], ["12:30-01:00"], ["12:30-01:00"], ["12:30-00:30"]]};</script>
+<script>
+/* Reserva de mesa (demo). Sin servidor: en la web final la reserva llega al negocio y queda guardada. */
+(function () {
+  var C = window.BK;
+  if (!C) return;
+  var DAYS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+  var MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function mins(t) { var a = t.split(":"); return +a[0] * 60 + +a[1]; }
+  function hhmm(m) { m = m % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
+  function madridNow() { return new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })); }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parse(s) { var a = s.split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  function wd(d) { return (d.getDay() + 6) % 7; }
+  function slots(dateStr) {
+    var d = parse(dateStr), iv = C.H[wd(d)] || [], out = [];
+    var now = madridNow(), today = iso(now) === dateStr, nm = now.getHours() * 60 + now.getMinutes();
+    iv.forEach(function (r) {
+      var p = r.split("-"), a = mins(p[0]), b = mins(p[1]);
+      if (b <= a) b += 1440;
+      for (var m = a; m <= b - 60; m += 30) { if (!today || m > nm + 30) out.push(hhmm(m)); }
+    });
+    return out;
+  }
+  function nice(dateStr) { var d = parse(dateStr); return DAYS[wd(d)] + " " + d.getDate() + " de " + MONTHS[d.getMonth()]; }
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".bk-ov{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}" +
+    ".bk-ov.on{opacity:1}" +
+    ".bk{background:var(--surface,#fff);color:var(--ink,#111);width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.3);transform:translateY(24px) scale(.97);transition:transform .22s ease}" +
+    ".bk-ov.on .bk{transform:none}" +
+    "@media(min-width:640px){.bk-ov{align-items:center}.bk{border-radius:18px}}" +
+    "@media(prefers-reduced-motion:reduce){.bk-ov,.bk{transition:none}}" +
+    ".bk h2{margin:0 0 4px;font-size:1.3rem;line-height:1.2}.bk .bk-sub{margin:0 0 14px;color:var(--muted,#666);font-size:.92rem}" +
+    ".bk label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}" +
+    ".bk input,.bk textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#fff);color:var(--ink,#111)}" +
+    ".bk textarea{min-height:60px;resize:vertical}" +
+    ".bk-slots{display:flex;flex-wrap:wrap;gap:8px}.bk-slots button,.bk-ppl button{font:inherit;font-size:.95rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--bg,#fff);color:var(--ink,#111);cursor:pointer;min-width:64px}" +
+    ".bk-slots button[aria-pressed=true],.bk-ppl button[aria-pressed=true]{background:var(--accent,#333);color:var(--accentInk,#fff);border-color:var(--accent,#333)}" +
+    ".bk-ppl{display:flex;flex-wrap:wrap;gap:8px}.bk-ppl button{min-width:44px}" +
+    ".bk-empty{color:var(--muted,#666);font-size:.92rem;margin:4px 0}" +
+    ".bk-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:var(--accent,#333);color:var(--accentInk,#fff);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;box-sizing:border-box}" +
+    ".bk-go:active{transform:scale(.97)}.bk-go.alt{background:transparent;color:var(--ink,#111);border:1px solid var(--line,#ccc);margin-top:10px}" +
+    ".bk-x{float:right;border:0;background:none;font-size:1.6rem;line-height:1;color:var(--muted,#666);cursor:pointer;padding:0 4px}" +
+    ".bk-err{color:#c0262d;font-size:.9rem;margin:10px 0 0;min-height:1em}" +
+    ".bk-ok{border:1px solid var(--line,#ccc);border-radius:12px;padding:14px;margin:12px 0;background:var(--bg,#fff)}.bk-ok p{margin:4px 0}" +
+    ".bk-note{font-size:.82rem;color:var(--muted,#666);margin:14px 0 0}" +
+    ".bk-shake{animation:bkS .3s}@keyframes bkS{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}";
+  document.head.appendChild(css);
+
+  var ov, lastFocus, state;
+  function el(tag, attrs, html) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function close() { if (!ov) return; ov.classList.remove("on"); var o = ov; ov = null; setTimeout(function () { o.remove(); }, 200); document.removeEventListener("keydown", onKey); if (lastFocus) lastFocus.focus(); }
+  function onKey(e) { if (e.key === "Escape") close(); }
+
+  function firstOpenDay() {
+    var d = madridNow();
+    for (var i = 0; i < 14; i++) { var s = iso(d); if (slots(s).length) return s; d.setDate(d.getDate() + 1); }
+    return iso(madridNow());
+  }
+
+  function open() {
+    lastFocus = document.activeElement;
+    state = { date: firstOpenDay(), time: null, ppl: 2 };
+    ov = el("div", { class: "bk-ov" });
+    var box = el("div", { class: "bk", role: "dialog", "aria-modal": "true", "aria-labelledby": "bk-t" });
+    ov.appendChild(box);
+    ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+    document.body.appendChild(ov);
+    document.addEventListener("keydown", onKey);
+    renderForm(box);
+    requestAnimationFrame(function () { ov && ov.classList.add("on"); });
+  }
+
+  function renderForm(box) {
+    var min = iso(madridNow()), maxD = madridNow(); maxD.setDate(maxD.getDate() + 60);
+    var ppl = "";
+    for (var i = 1; i <= 8; i++) ppl += '<button type="button" data-p="' + i + '" aria-pressed="' + (state.ppl === i) + '">' + i + (i === 8 ? "+" : "") + "</button>";
+    box.innerHTML =
+      '<button class="bk-x" type="button" aria-label="Cerrar">×</button>' +
+      '<h2 id="bk-t">Reservar mesa</h2><p class="bk-sub">' + esc(C.name) + "</p>" +
+      '<label for="bk-d">Día</label><input id="bk-d" type="date" min="' + min + '" max="' + iso(maxD) + '" value="' + state.date + '">' +
+      '<label id="bk-hl">Hora</label><div class="bk-slots" role="group" aria-labelledby="bk-hl"></div>' +
+      '<label id="bk-pl">Personas</label><div class="bk-ppl" role="group" aria-labelledby="bk-pl">' + ppl + "</div>" +
+      '<label for="bk-n">Nombre</label><input id="bk-n" autocomplete="name" value="' + esc(state.name || "") + '">' +
+      '<label for="bk-tel">Teléfono</label><input id="bk-tel" type="tel" autocomplete="tel" inputmode="tel" value="' + esc(state.tel || "") + '">' +
+      '<label for="bk-c">Comentario (opcional)</label><textarea id="bk-c" placeholder="Trona, terraza, alergias…">' + esc(state.note || "") + "</textarea>" +
+      '<p class="bk-err" aria-live="polite"></p>' +
+      '<button class="bk-go" type="button">Confirmar reserva</button>';
+    box.querySelector(".bk-x").onclick = close;
+    var dIn = box.querySelector("#bk-d"), sl = box.querySelector(".bk-slots");
+    function drawSlots() {
+      var s = slots(state.date);
+      if (s.indexOf(state.time) < 0) state.time = null;
+      sl.innerHTML = s.length ? s.map(function (t) { return '<button type="button" data-t="' + t + '" aria-pressed="' + (t === state.time) + '">' + t + "</button>"; }).join("")
+        : '<p class="bk-empty">Ese día está cerrado o ya no quedan horas. Elige otro día.</p>';
+    }
+    dIn.addEventListener("change", function () { if (dIn.value) { state.date = dIn.value; drawSlots(); } });
+    sl.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; state.time = b.dataset.t; drawSlots(); });
+    box.querySelector(".bk-ppl").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return; state.ppl = +b.dataset.p;
+      [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); });
+    });
+    drawSlots();
+    box.querySelector(".bk-go").onclick = function () {
+      state.name = box.querySelector("#bk-n").value.trim();
+      state.tel = box.querySelector("#bk-tel").value.trim();
+      state.note = box.querySelector("#bk-c").value.trim();
+      var err = !state.date ? "Elige un día." : !state.time ? "Elige una hora." : !state.name ? "Pon tu nombre." : state.tel.replace(/\D/g, "").length < 9 ? "Pon un teléfono válido." : "";
+      if (err) { var p = box.querySelector(".bk-err"); p.textContent = err; box.classList.remove("bk-shake"); void box.offsetWidth; box.classList.add("bk-shake"); return; }
+      renderOk(box);
+    };
+    setTimeout(function () { dIn.focus(); }, 50);
+  }
+
+  function renderOk(box) {
+    var ppl = state.ppl + (state.ppl === 8 ? " o más" : "") + (state.ppl === 1 ? " persona" : " personas");
+    var msg = "Hola, quiero reservar mesa en " + C.name + ":\n• Día: " + nice(state.date) + "\n• Hora: " + state.time + "\n• Personas: " + ppl + "\n• Nombre: " + state.name + "\n• Teléfono: " + state.tel + (state.note ? "\n• Comentario: " + state.note : "");
+    var act = C.wa
+      ? '<a class="bk-go" target="_blank" rel="noopener" href="https://wa.me/' + C.wa + "?text=" + encodeURIComponent(msg) + '">Enviar por WhatsApp</a>'
+      : '<a class="bk-go" href="tel:' + C.tel + '">Llamar para confirmar</a>';
+    box.innerHTML =
+      '<button class="bk-x" type="button" aria-label="Cerrar">×</button>' +
+      '<h2 id="bk-t" tabindex="-1">Reserva lista</h2>' +
+      '<div class="bk-ok"><p><strong>' + esc(state.name) + "</strong>, " + esc(ppl) + "</p><p>" + esc(nice(state.date)) + " a las " + esc(state.time) + "</p>" + (state.note ? "<p>" + esc(state.note) + "</p>" : "") + "</div>" +
+      act +
+      '<button class="bk-go alt" type="button">Cambiar algo</button>' +
+      '<p class="bk-note">Esto es una demo. En la web final, la reserva le llega al momento a ' + esc(C.name) + " por email o WhatsApp y queda guardada en su panel.</p>";
+    box.querySelector(".bk-x").onclick = close;
+    box.querySelector(".bk-go.alt").onclick = function () { renderForm(box); };
+    box.querySelector("#bk-t").focus();
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (!a || !/reservar/i.test(a.textContent)) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("tel:") !== 0 && h.indexOf("wa.me") < 0 && h.charAt(0) !== "#") return;
+    e.preventDefault();
+    open();
+  });
+})();
+</script>
+</body></html>
