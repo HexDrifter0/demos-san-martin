@@ -1,6 +1,8 @@
 /* Reservas, citas y encargos de las demos de HexDrifter.
    Sin servidor: arma un mensaje ordenado para el negocio (WhatsApp o llamada)
-   y un aviso de calendario (.ics) para el cliente. Config en window.BK. */
+   y un aviso de calendario (.ics) para el cliente. Config en window.BK.
+   Con BK.api = { base, business, privacy } la reserva va además al panel del
+   negocio (sistema Reservas). Si la API no responde, sigue el flujo de siempre. */
 (function () {
   "use strict";
   var C = window.BK;
@@ -151,7 +153,74 @@
   }
   function who() {
     return lab("bk-n", "Nombre") + '<input id="bk-n" aria-labelledby="bk-n-l" autocomplete="name" maxlength="60" value="' + esc(st.name || "") + '">' +
-      lab("bk-tel", "Teléfono") + '<input id="bk-tel" aria-labelledby="bk-tel-l" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" value="' + esc(st.tel || "") + '">';
+      lab("bk-tel", "Teléfono") + '<input id="bk-tel" aria-labelledby="bk-tel-l" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" value="' + esc(st.tel || "") + '">' +
+      (useApi() ? '<div class="bk-xtra"><label><input type="checkbox" id="bk-ok"' + (st.ok ? " checked" : "") + ">Acepto que " + esc(C.short || C.name) + " use estos datos solo para gestionar esta " + esc(T.what) + ". Se borran solos a los pocos meses." +
+        "</label>" + (C.api.privacy ? '<p class="bk-hint" style="margin:4px 0 0"><a href="' + esc(C.api.privacy) + '" target="_blank" rel="noopener">Cómo se tratan tus datos</a></p>' : "") + "</div>" : "");
+  }
+
+  /* ---------- envío al panel del negocio (opcional) ---------- */
+  function useApi() { return !!(C.api && C.api.base && C.api.business && (K === "mesa" || K === "cita" || K === "encargo")); }
+  /* Lo que el panel no sabe guardar (grupos, cualquier hora) sigue por el flujo de siempre. */
+  function apiFits() { return useApi() && !!st.time && !(K === "mesa" && st.ppl === 0) && !(K === "cita" && st.any); }
+  function apiBody() {
+    var extra = [], b = { date: st.date, time: st.time, name: st.name, phone: st.tel, consent: true, party: 1, chips: [], extras: [] };
+    st.chips.forEach(function (c) { if ((C.chips || []).indexOf(c) >= 0) b.chips.push(c); else extra.push(c); });
+    if (K === "mesa") {
+      b.party = st.ppl;
+      if (st.zone) b.zone = st.zone;
+      (C.extras || []).forEach(function (x) { if (st.extras[x.id]) b.extras.push({ id: x.id, qty: st["q_" + x.id] || x.qty[0] }); });
+      if (st.share && st.share.length) extra.push("Para compartir: " + st.share.join(", "));
+    } else if (K === "cita") {
+      b.service = st.services[0];
+      if (st.services.length > 1) extra.push("También: " + st.services.slice(1).join(", "));
+    } else {
+      b.service = st.item;
+      extra.push((C.sizeShort || "Para") + ": " + st.size);
+      if (st.msg) extra.push("Texto: «" + st.msg + "»");
+    }
+    if (st.note) extra.push(st.note);
+    b.notes = extra.join(" · ").slice(0, 300);
+    return b;
+  }
+  function apiSend() {
+    var go = $(".bk-go"), err = $(".bk-err");
+    go.disabled = true; go.textContent = "Enviando…";
+    var ctl = window.AbortController ? new AbortController() : null, timer = setTimeout(function () { ctl && ctl.abort(); }, 9000);
+    fetch(C.api.base + "/api/t/" + encodeURIComponent(C.api.business) + "/bookings", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(apiBody()), signal: ctl ? ctl.signal : undefined, credentials: "omit"
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (d) { return { s: res.status, d: d }; });
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (r.s === 201) return doneApi(r.d);
+      var e = r.d && r.d.error, f = r.d && r.d.field;
+      var msg = e === "slot_unavailable" || e === "full" ? "Esa hora se acaba de quedar sin sitio. Elige otra." :
+        e === "too_many_active" ? "Ya tienes varias reservas abiertas con este teléfono. Llama para cambiarlas." :
+        e === "invalid" && f === "phone" ? "Pon un teléfono válido." :
+        e === "invalid" && f === "name" ? "Pon tu nombre." : "";
+      if (!msg) return done();
+      go.disabled = false; go.textContent = T.go; err.textContent = msg;
+      if (e === "slot_unavailable" || e === "full") { st.time = null; drawSlots(); }
+    }).catch(function () { clearTimeout(timer); done(); });
+  }
+  function doneApi(r) {
+    var cal = ics(), ok = r.status === "confirmed";
+    var link = C.api.base + "/b/#" + encodeURIComponent(r.id) + "." + encodeURIComponent(r.token);
+    box.innerHTML = '<button class="bk-x" type="button" aria-label="Cerrar">×</button>' +
+      '<h2 id="bk-t" tabindex="-1">' + (ok ? "¡Confirmada!" : "Recibida") + '</h2><p class="bk-sub">' + esc(C.name) + "</p>" +
+      '<div class="bk-ok">' + lines().map(function (l) { return "<p><strong>" + esc(l[0]) + ":</strong> " + esc(l[1]) + "</p>"; }).join("") + "</div>" +
+      '<p class="bk-tip">' + (ok ? "Tu " + esc(T.what) + " está confirmada." : esc(C.short || C.name) + " ya la tiene en su panel y te avisa para confirmarla.") + "</p>" +
+      (cal ? '<button class="bk-go bk-cal" type="button">Añadir a mi calendario</button>' : "") +
+      '<a class="bk-go alt" href="' + esc(link) + '" target="_blank" rel="noopener">Ver o cancelar</a>' +
+      '<p class="bk-note">Guarda el enlace de «Ver o cancelar»: sirve para anularla sin llamar.' + (C.api.demo ? " Esto es una demo: la " + esc(T.what) + " ha llegado de verdad al panel de prueba del negocio." : "") + "</p>";
+    $(".bk-x").onclick = close;
+    var c = $(".bk-cal");
+    if (c) c.onclick = function () {
+      var blob = new Blob([cal], { type: "text/calendar;charset=utf-8" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = (C.short || "reserva").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".ics";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    };
+    $("#bk-t").focus();
   }
   function note(ph) {
     return lab("bk-c", "Algo más", true) + '<textarea id="bk-c" aria-labelledby="bk-c-l" maxlength="400" placeholder="' + esc(ph) + '">' + esc(st.note || "") + "</textarea>";
@@ -282,6 +351,7 @@
     st.name = val("#bk-n"); st.tel = val("#bk-tel"); st.note = val("#bk-c");
     st.gn = val("#bk-gn"); st.msg = val("#bk-m"); st.plate = val("#bk-mt").toUpperCase(); st.car = val("#bk-car");
     st.busco = val("#bk-b"); st.qty = val("#bk-q"); st.addr = val("#bk-a");
+    var okBox = $("#bk-ok"); st.ok = !!(okBox && okBox.checked);
     var needTime = !(K === "cita" && st.any) && !(K === "tienda" && (!st.mode || st.mode === C.modes[0]));
     var e =
       K === "mesa" && st.ppl === 0 && !(+st.gn >= 9) ? "Dinos cuántas personas sois (9 o más)." :
@@ -296,12 +366,13 @@
       K === "llevar" && st.mode === "A domicilio" && !st.addr ? "Pon la dirección de entrega." :
       needTime && !st.time ? "Elige una hora." :
       !st.name ? "Pon tu nombre." :
-      st.tel.replace(/\D/g, "").length < 9 ? "Pon un teléfono válido." : "";
+      st.tel.replace(/\D/g, "").length < 9 ? "Pon un teléfono válido." :
+      apiFits() && !st.ok ? "Marca la casilla para poder enviarla." : "";
     if (e) {
       var p = $(".bk-err"); p.textContent = e; box.classList.remove("bk-shake"); void box.offsetWidth; box.classList.add("bk-shake");
       return;
     }
-    done();
+    if (apiFits()) apiSend(); else done();
   }
 
   /* ---------- resumen, mensaje y calendario ---------- */
