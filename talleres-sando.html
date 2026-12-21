@@ -54,7 +54,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .hero .acts{display:flex;gap:10px;flex-wrap:wrap}
 .trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:28px;font-weight:600;font-size:15.5px}
 .trust span:before{content:"✓ ";color:var(--accent)}
-.what{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.what{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
 .what button{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:18px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:130px;transition:border-color .15s}
 .what button:hover{border-color:var(--accent)}
 .what b{font:700 23px/1 var(--fd);text-transform:uppercase}
@@ -116,7 +116,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #24303c;padding-top:16px;fon
 <div class="top">Lunes a viernes · 9:00–14:00 y 16:00–20:00 · <a href="tel:+34918946640" style="font-weight:700">918 94 66 40</a></div>
 
 <header class="nv"><div class="w"><a class="logo" href="#top">Talleres <span>Sando</span></a>
-<nav aria-label="Secciones"><a href="#cita">Pedir cita</a><a href="#como">Cómo trabajamos</a><a href="#servicios">Servicios</a><a href="#visitanos">Horario</a></nav>
+<nav aria-label="Secciones"><a href="#cita">Pedir cita</a><a href="#como">Cómo trabajamos</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Horario</a></nav>
 <button class="btn cta" type="button" data-bk>Pedir cita</button></div></header>
 
 <main id="top">
@@ -130,13 +130,17 @@ footer .legal{grid-column:1/-1;border-top:1px solid #24303c;padding-top:16px;fon
 
 <section id="cita"><div class="w">
 <span class="k">Pedir cita</span><h2>¿Qué le pasa a tu coche?</h2>
-<p class="muted" style="margin-top:12px;max-width:56ch">Elige y te preparamos la cita. Te llamamos para darte día y hora.</p>
+<p class="muted" style="margin-top:12px;max-width:56ch">Elige y te llamamos para darte día y hora.</p>
+<p style="margin-top:10px;font-weight:600">¿Avería urgente hoy? <a href="tel:+34918946640" style="color:var(--accentText)">Llámanos al 918 94 66 40</a> y te buscamos hueco.</p>
 <div class="what">
 <button type="button" data-bk="reason=Revisión"><b>Revisión</b><span>Mantenimiento según kilómetros</span><i>Pedir cita →</i></button>
 <button type="button" data-bk="reason=Cambio de aceite"><b>Aceite</b><span>Aceite y filtros</span><i>Pedir cita →</i></button>
 <button type="button" data-bk="reason=Pasar la ITV"><b>Antes de la ITV</b><span>Lo dejamos listo para pasarla</span><i>Pedir cita →</i></button>
 <button type="button" data-bk="reason=Hace un ruido raro"><b>Ruido raro</b><span>Lo buscamos hasta encontrarlo</span><i>Pedir cita →</i></button>
 <button type="button" data-bk="reason=Se ha encendido un testigo"><b>Testigo</b><span>Diagnosis de la avería</span><i>Pedir cita →</i></button>
+<button type="button" data-bk="reason=Frenos"><b>Frenos</b><span>Pastillas, discos, líquido</span><i>Pedir cita →</i></button>
+<button type="button" data-bk="reason=Neumáticos"><b>Neumáticos</b><span>Cambio y revisión</span><i>Pedir cita →</i></button>
+<button type="button" data-bk><b>Otra cosa</b><span>Cuéntanos qué necesitas</span><i>Pedir cita →</i></button>
 </div></div></section>
 
 <section class="how" id="como"><div class="w">
@@ -147,18 +151,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid #24303c;padding-top:16px;fon
 <li><b>Solo si dices que sí</b>Arreglamos lo que hace falta, al menor coste posible.</li>
 </ol></div></section>
 
-<section id="servicios"><div class="w">
-<span class="k">Servicios</span><h2>Mecánica general.</h2>
-<div class="svc">
-<div><b>Mantenimiento</b><p>Revisiones, aceite y filtros</p></div>
-<div><b>Frenos</b><p>Pastillas, discos, líquido</p></div>
-<div><b>Neumáticos</b><p>Cambio y revisión</p></div>
-<div><b>Diagnosis</b><p>Testigos y averías</p></div>
-<div><b>Pre-ITV</b><p>Repaso antes de la inspección</p></div>
-<div><b>Reparación</b><p>Mecánica general</p></div>
-</div>
-<div class="ph rv"><div><b>Aquí, el taller por dentro</b><span class="muted">En la web final, fotos reales del taller y del equipo. Su ficha de Google todavía no tiene ninguna: es lo primero que mira un cliente nuevo.</span></div></div>
-</div></section>
 
 <section class="rvw" id="opiniones"><div class="w">
 <span class="k">Opiniones</span><h2>Lo que dicen en Google.</h2>
