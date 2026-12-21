@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Taberna La Vega · Demo de muestra</title>
+<meta name="description" content="Demo de muestra: entra en la taberna desde la calle. Negocio ficticio.">
+<meta name="theme-color" content="#1d2a22">
+<link rel="preload" as="image" href="img/entra/calle.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/entra/terraza.webp">
+<style>
+:root{
+  --bg:oklch(0.97 0.012 80);        /* 60: papel cálido */
+  --ink:oklch(0.24 0.02 150);
+  --muted:oklch(0.45 0.02 150);
+  --green:oklch(0.30 0.05 155);     /* 30: verde taberna */
+  --green-2:oklch(0.22 0.04 155);
+  --accent:oklch(0.55 0.17 32);     /* 10: rojo azulejo */
+  --accent-ink:oklch(0.99 0.01 80);
+  --rsv-accent:#b4442c;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--green-2);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{background:var(--bg);overflow-x:hidden}
+h1,h2,h3{text-wrap:balance;line-height:1.1}
+p{text-wrap:pretty}
+img{display:block;max-width:100%}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* banner de muestra */
+.sample{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:center;gap:.5rem;align-items:center;
+  padding:calc(.35rem + env(safe-area-inset-top,0px)) 1rem .35rem;background:oklch(0.22 0.04 155 / .82);color:oklch(0.95 0.02 80);
+  font-size:.8rem;letter-spacing:.02em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sample b{font-weight:600}
+
+/* ---------- LA CALLE ---------- */
+.calle{position:relative;height:100svh;min-height:480px;overflow:hidden;background:var(--green-2)}
+.scene{position:absolute;top:50%;left:50%;aspect-ratio:1600/908;width:max(100%, calc(100svh * 1600 / 908));
+  transform:translate(var(--sx,-50%),-50%);will-change:transform}
+.zoomer{position:absolute;inset:0;transform-origin:72% 40%;transition:transform 1.2s cubic-bezier(.7,0,.84,0)}
+.zoomer.go{transform:scale(6)}
+.back,.front{position:absolute;left:0;width:100%;height:auto}
+.back{top:0;height:100%;object-fit:cover}
+.front{top:54%;pointer-events:none}
+.word{position:absolute;left:var(--wl,9%);top:var(--wt,38%);text-align:left;pointer-events:none;
+  font-weight:800;font-size:var(--wf,12.5cqw);letter-spacing:-.02em;line-height:.9;color:oklch(0.98 0.01 80);
+  text-shadow:0 .02em .06em oklch(0.2 0.03 150 / .45);opacity:0;transform:translateY(.15em);
+  animation:rise .9s var(--ease) .15s forwards}
+.scene{container-type:inline-size}
+.word small{display:block;font-size:.16em;letter-spacing:.42em;font-weight:600;margin-bottom:.35em;font-family:system-ui,sans-serif;}
+@keyframes rise{to{opacity:1;transform:none}}
+.door{position:absolute;left:72%;top:40%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5rem;
+  min-height:44px;min-width:44px;padding:.6rem 1rem;border:0;border-radius:999px;cursor:pointer;
+  background:oklch(0.99 0.01 80 / .92);color:var(--green-2);font:600 .95rem/1 system-ui,sans-serif;
+  box-shadow:0 6px 24px oklch(0.2 0.03 150 / .35);opacity:0;animation:rise .6s var(--ease) .9s forwards}
+.door::before{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid oklch(0.99 0.01 80 / .7);animation:pulse 2.2s var(--ease) 1.6s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.door:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.hint{position:absolute;left:50%;bottom:calc(5.5rem + var(--safe-b));transform:translateX(-50%);color:oklch(0.97 0.01 80);font-size:.85rem;
+  text-shadow:0 1px 6px oklch(0.2 0.03 150 / .7);opacity:0;animation:rise .6s var(--ease) 1.3s forwards;white-space:nowrap}
+
+/* cortina de entrada */
+.curtain{position:fixed;inset:0;z-index:20;opacity:0;pointer-events:none;transition:opacity .4s var(--ease);background:#000}
+.curtain img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.curtain.on{opacity:1}
+
+/* ---------- DENTRO ---------- */
+.dentro{position:relative;height:calc(var(--rooms,4) * 150svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--green-2)}
+.room{position:absolute;inset:0;opacity:0;will-change:opacity}
+.room:first-child{opacity:1}
+.room img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.room::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,oklch(0.18 0.03 150 / .75),transparent 45%)}
+.title{position:absolute;z-index:2;left:max(1.25rem,env(safe-area-inset-left));right:1.25rem;bottom:calc(6.5rem + var(--safe-b));max-width:34rem;
+  color:oklch(0.98 0.01 80);opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.title.on{opacity:1;transform:none}
+.title .n{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.title h2{font-size:clamp(2rem,6vw,3.6rem);margin:.2rem 0 .4rem}
+.title p{max-width:44ch;opacity:.92}
+.progress{position:absolute;z-index:3;left:0;top:0;height:3px;width:100%;background:oklch(0.98 0.01 80 / .18)}
+.progress i{display:block;height:100%;width:100%;background:oklch(0.98 0.01 80);transform-origin:0 50%;transform:scaleX(0)}
+
+/* barra de acciones fija */
+.actions{position:fixed;z-index:25;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:.6rem;
+  padding:.75rem 1rem calc(.75rem + var(--safe-b));pointer-events:none}
+.btn{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;padding:0 1.25rem;border-radius:999px;
+  border:0;cursor:pointer;font:600 1rem/1 system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid oklch(0.99 0.01 80);outline-offset:3px}
+.btn-ghost{background:oklch(0.22 0.04 155 / .78);color:oklch(0.97 0.01 80);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid oklch(0.98 0.01 80 / .25)}
+.btn-main{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 20px oklch(0.45 0.15 32 / .4)}
+.btn-ghost[hidden]{display:none}
+
+/* ---------- INFO ---------- */
+.info{padding:4.5rem 1.25rem calc(7rem + var(--safe-b));max-width:68rem;margin:0 auto;display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.info h2{font-size:1.6rem;color:var(--green);margin-bottom:.6rem}
+.info p,.info li{color:var(--muted);max-width:65ch}
+.info ul{padding:0;list-style:none}
+.info li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px solid oklch(0.88 0.015 80)}
+.info li span:last-child{color:var(--ink)}
+.note{font-size:.85rem}
+footer{background:var(--green-2);color:oklch(0.85 0.02 150);padding:2rem 1.25rem calc(6.5rem + var(--safe-b));font-size:.8rem}
+footer div{max-width:68rem;margin:0 auto}
+footer a{color:inherit}
+footer details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+
+/* diálogo de respaldo */
+dialog{border:0;border-radius:16px;padding:1.5rem;max-width:min(26rem,calc(100% - 2rem));color:var(--ink);background:var(--bg)}
+dialog::backdrop{background:oklch(0.15 0.02 150 / .6)}
+dialog h3{font-size:1.3rem;margin-bottom:.5rem;color:var(--green)}
+dialog p{color:var(--muted);margin-bottom:1rem}
+dialog .row{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn-line{background:transparent;color:var(--green);border:1px solid var(--green)}
+
+/* ---------- movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  .word,.door,.hint{animation:none;opacity:1;transform:none}
+  .door{transform:translate(-50%,-50%)}
+  .door::before{display:none}
+  .zoomer{transition:none}
+  .dentro{height:auto}
+  .stage{position:static;height:auto;overflow:visible}
+  .room{position:relative;opacity:1;height:85svh}
+  .room img{transform:none}
+  .title{opacity:1;transform:none;transition:none}
+  .progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sample" role="note"><b>Demo de muestra</b> · negocio ficticio</div>
+
+<main>
+  <section class="calle" id="calle" aria-label="La fachada">
+    <div class="scene" id="scene">
+      <div class="zoomer" id="zoomer">
+        <img class="back" src="img/entra/calle.webp" width="1600" height="908" alt="Fachada de una taberna con azulejos pintados y terraza con mesas" fetchpriority="high">
+        <h1 class="word serif" aria-label="Taberna La Vega"><small>TABERNA</small>LA VEGA</h1>
+        <img class="front" src="img/entra/terraza.webp" width="1600" height="418" alt="">
+        <button class="door" id="door" type="button" aria-label="Entrar en la taberna">Entrar <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <p class="hint">Toca la puerta para entrar</p>
+  </section>
+
+  <section class="dentro" id="dentro" aria-label="Dentro de la taberna">
+    <div class="stage" id="stage">
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <figure class="room"><img src="img/entra/barra.webp" width="1400" height="933" alt="Barra de madera con botellas y azulejos"></figure>
+      <figure class="room"><img style="object-position:68% 50%" src="img/entra/vermut.webp" width="1400" height="933" alt="Barra de vermut con mural de azulejos" loading="lazy"></figure>
+      <figure class="room"><img src="img/entra/tortilla.webp" width="1400" height="933" alt="Tortilla de patatas sobre la barra" loading="lazy"></figure>
+      <figure class="room"><img src="img/entra/pinchos.webp" width="1400" height="972" alt="Pinchos variados en la barra" loading="lazy"></figure>
+      <div class="title"><span class="n tnum">01 · La barra</span><h2 class="serif">Pasa, que hay sitio</h2><p>Madera, azulejo y caña bien tirada. Lo de siempre, como siempre.</p></div>
+      <div class="title"><span class="n tnum">02 · El vermut</span><h2 class="serif">Vermut de grifo</h2><p>Los domingos a mediodía, con su aceituna y su gilda.</p></div>
+      <div class="title"><span class="n tnum">03 · La cocina</span><h2 class="serif">Tortilla de la casa</h2><p>Jugosa, con cebolla, recién hecha cada mañana.</p></div>
+      <div class="title"><span class="n tnum">04 · Para picar</span><h2 class="serif">Pinchos y raciones</h2><p>Para compartir en la barra o en la terraza. Mesa para grupos, reservando.</p></div>
+    </div>
+  </section>
+
+  <section class="info" aria-label="Información">
+    <div>
+      <h2 class="serif">Horario</h2>
+      <ul class="tnum">
+        <li><span>Martes a jueves</span><span>12:00–16:00 · 20:00–23:30</span></li>
+        <li><span>Viernes y sábado</span><span>12:00–00:30</span></li>
+        <li><span>Domingo</span><span>12:00–17:00</span></li>
+        <li><span>Lunes</span><span>Cerrado</span></li>
+      </ul>
+      <p class="note" style="margin-top:.6rem">Datos de ejemplo.</p>
+    </div>
+    <div>
+      <h2 class="serif">Así funciona esta web</h2>
+      <p>La fachada está partida en dos capas, con el nombre entre medias. Al tocar la puerta, la cámara entra y recorre el local foto a foto. El botón de reservar está siempre a mano.</p>
+      <p style="margin-top:.8rem">Las reservas llegan al panel del dueño, que las confirma desde el móvil y las ve en su Google Calendar.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p>Taberna La Vega es un negocio inventado para enseñar el efecto. Web hecha por HexDrifter.</p>
+    <details>
+      <summary>Créditos de las fotos</summary>
+      <p>Fachada: «Taberna El Madroño», Zarateman, CC0 (retocada: rótulos sustituidos y terraza recortada). Barra: «InteriorTaberna-Antonio Sánchez», Tamorlan, CC BY 3.0. Vermut: «Interior of Taberna San Ysidro», Adam Jones, CC BY-SA 3.0 (recortada). Tortilla: «Tortilla de patata, San Sebastián», Kent Wang, CC BY-SA 2.0. Pinchos: «TapasenBarcelona», Elemaki, CC BY 3.0. Todas en Wikimedia Commons.</p>
+    </details>
+  </div>
+</footer>
+
+<div class="curtain" id="curtain" aria-hidden="true"><img src="img/entra/barra.webp" alt="" width="1400" height="933"></div>
+
+<div class="actions">
+  <button class="btn btn-ghost" id="back" type="button" hidden>← A la calle</button>
+  <button class="btn btn-main" id="reservar" type="button">Reservar mesa</button>
+</div>
+
+<dialog id="fallback" aria-labelledby="fb-t">
+  <h3 id="fb-t" class="serif">Reservar en Taberna La Vega</h3>
+  <p>Esto es una demo. En la web de un negocio de verdad, aquí se abre el formulario de reservas y la reserva llega al panel del dueño.</p>
+  <div class="row">
+    <a class="btn btn-main" href="https://reservas-hex.pages.dev/demo/" target="_blank" rel="noopener">Probar el sistema</a>
+    <button class="btn btn-line" type="button" id="fb-close">Cerrar</button>
+  </div>
+</dialog>
+
+<script src="https://reservas-hex.pages.dev/w.js" data-business="demo" data-trigger=".nada" defer></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scene=$('#scene'),zoomer=$('#zoomer'),curtain=$('#curtain'),dentro=$('#dentro'),back=$('#back'),bar=$('#bar');
+const rooms=[...document.querySelectorAll('.room')],imgs=rooms.map(r=>r.querySelector('img')),titles=[...document.querySelectorAll('.title')];
+const N=rooms.length;
+
+/* encuadre: en pantallas estrechas, la puerta (72%) queda a la vista */
+function frame(){
+  const vw=innerWidth,w=scene.offsetWidth,st=scene.style;
+  if(vw>=760||w<=vw*1.02){st.setProperty('--sx','-50%');['--wl','--wf','--wt'].forEach(k=>st.removeProperty(k));return}
+  const x=Math.min(0,Math.max(vw-w,vw*0.7-w*0.72));   // puerta a la derecha
+  st.setProperty('--sx',(x-vw/2)+'px');
+  st.setProperty('--wl',(-x+vw*0.05)+'px');          // el nombre, en la parte visible
+  st.setProperty('--wf',(vw*0.2)+'px');
+  st.setProperty('--wt','44%');
+}
+frame();addEventListener('resize',frame,{passive:true});
+
+/* entrar por la puerta */
+let busy=false;
+function enter(){
+  if(busy)return;busy=true;
+  const go=()=>{scrollTo({top:dentro.offsetTop,behavior:'instant'});};
+  if(reduce){go();busy=false;return}
+  const small=matchMedia('(pointer:coarse),(max-width:700px)').matches;
+  if(!small)zoomer.classList.add('go');
+  setTimeout(()=>{
+    curtain.classList.add('on');
+    setTimeout(()=>{go();zoomer.classList.remove('go');
+      requestAnimationFrame(()=>{curtain.classList.remove('on');busy=false;});
+    },420);
+  },small?0:1150);
+}
+$('#door').addEventListener('click',enter);
+back.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'instant':'smooth'}));
+
+/* recorrido: 70% viaje, 30% pausa con título */
+function tick(){
+  const r=dentro.getBoundingClientRect(),vh=innerHeight;
+  back.hidden=r.top>vh*0.5;
+  if(reduce)return;
+  const total=r.height-vh,p=Math.min(1,Math.max(0,-r.top/total));
+  bar.style.transform='scaleX('+p.toFixed(4)+')';
+  const pos=p*N;
+  for(let i=0;i<N;i++){
+    const t=pos-i;                                   // tramo local de la sala i
+    const tr=Math.min(1,Math.max(0,t/0.7));          // viaje
+    const fade=i===0?1:Math.min(1,Math.max(0,t/0.25));
+    rooms[i].style.opacity=t<0?(i===0?1:0):fade;
+    imgs[i].style.transform='scale('+(1.08-0.08*tr).toFixed(4)+')';
+    titles[i].classList.toggle('on',t>=0.7&&(t<1||i===N-1));
+  }
+}
+let q=false;
+addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;tick()})}},{passive:true});
+tick();
+
+/* reservar: sistema real si responde, si no, diálogo */
+const dlg=$('#fallback');
+$('#fb-close').addEventListener('click',()=>dlg.close());
+$('#reservar').addEventListener('click',()=>{
+  const R=window.Reservas;
+  if(R&&R.ready){R.ready.then(c=>c?R.open():dlg.showModal()).catch(()=>dlg.showModal())}
+  else dlg.showModal();
+});
+})();
+</script>
+</body>
+</html>
