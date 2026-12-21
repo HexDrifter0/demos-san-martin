@@ -327,7 +327,7 @@
     var intro = { mesa: "quiero reservar mesa", cita: "quiero pedir cita", encargo: "quiero hacer un encargo", taller: "quiero pedir cita para el coche", tienda: "¿tenéis esto?", llevar: "quiero hacer un pedido" }[K];
     return "Hola, " + intro + " (desde la web):\n" + lines().map(function (l) { return "• " + l[0] + ": " + l[1]; }).join("\n");
   }
-  function icsEsc(s) { return String(s).replace(/[\\;,]/g, function (c) { return "\\" + c; }).replace(/\n/g, "\\n"); }
+  function icsEsc(s) { return String(s).replace(/[\\;,]/g, function (c) { return "\\" + c; }).replace(/\r?\n|\r/g, "\\n"); }
   function ics() {
     if (!st.time) return null;
     var a = st.date.replace(/-/g, "") + "T" + st.time.replace(":", "") + "00";
