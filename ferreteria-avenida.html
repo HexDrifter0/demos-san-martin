@@ -1,89 +1,188 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>document.documentElement.classList.add("js")</script><meta name="robots" content="noindex,nofollow"><title>Ferretería Avenida · Ferretería en San Martín de la Vega</title>
-<meta name="description" content="Herramienta de marca, pintura, tornillería y esas piezas raras que no encuentras en otro sitio. Factura al momento y reparto el mismo día."><meta name="theme-color" content="#1f2933">
-<meta property="og:title" content="Ferretería Avenida"><meta property="og:description" content="Herramienta de marca, pintura, tornillería y esas piezas raras que no encuentras en otro sitio. Factura al momento y reparto el mismo día."><meta property="og:image" content="https://hexdrifter0.github.io/demos-san-martin/img/ferreteria-hero.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--bg:#f3f2ee;--surface:#fbfbf8;--ink:#1b1d1f;--muted:#5e6166;--line:#dcdbd4;--brand:#1f2933;--brandInk:#f3f2ee;--accent:#e11d48;--accentInk:#fff;--accentText:#e11d48;--onBrand:#e11d48;--fd:'Space Grotesk',system-ui,sans-serif;--fb:'IBM Plex Sans',system-ui,sans-serif}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="robots" content="noindex,nofollow">
+<title>Ferretería Avenida · Ferretería en San Martín de la Vega</title>
+<meta name="description" content="Ferretería en la avenida del Alcalde Antonio Chapado. Herramienta de marca, tornillería, pintura, fontanería y electricidad. Pregunta si lo tenemos: 614 94 80 70.">
+<meta name="theme-color" content="#151515">
+<meta property="og:title" content="Ferretería Avenida · San Martín de la Vega">
+<meta property="og:description" content="Tienen de todo. 4,5 ★ con 398 opiniones en Google.">
+<meta property="og:image" content="https://hexdrifter0.github.io/demos-san-martin/img/fe-tienda.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HardwareStore","name":"Ferretería Avenida","telephone":"+34614948070","address":{"@type":"PostalAddress","streetAddress":"Av. del Alcalde Antonio Chapado","postalCode":"28330","addressLocality":"San Martín de la Vega","addressRegion":"Madrid","addressCountry":"ES"},"openingHours":["Mo-Fr 09:00-14:00","Mo-Fr 16:30-20:00","Sa 09:00-14:00"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"398"}}</script>
+<style>
+:root{--bg:#f4f2ee;--surface:#fff;--ink:#151515;--muted:#5e5a55;--line:#dedad3;--red:#d6261f;--redText:#b81e18;--yel:#f6c400;--fb:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--fb);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:var(--fd);line-height:1.1;font-weight:700}
-h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:18px}
-h3{font-size:21px}
-section{padding:clamp(56px,8vw,100px) 0}
-.w{max-width:1140px;margin:0 auto;padding:0 22px}
-.demo{background:#0c0c0c;color:#d8d8d8;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px}
-.demo b{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .18s,background .18s;cursor:pointer;border:0;font-family:inherit}
-.btn:active{transform:scale(.97)}
-.btn svg{width:18px;height:18px;flex:none}
-.cta{background:var(--accent);color:var(--accentInk)}
-.ghost{border:1.5px solid currentColor;background:transparent;color:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+p{text-wrap:pretty}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:clamp(56px,9vw,96px) 0}
+.k{font:800 12.5px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--redText);margin-bottom:12px;display:block}
 .muted{color:var(--muted)}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
-.form{display:grid;gap:14px}
-.form label{display:grid;gap:6px;font-size:15px;font-weight:600}
-.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
-.form textarea{min-height:90px;resize:vertical}
-.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hrs{width:100%;border-collapse:collapse;font-size:16px}
-.hrs td{padding:10px 0;border-bottom:1px solid var(--line)}
-.hrs td:last-child{text-align:right;color:var(--muted)}
-.hrs tr.today td{font-weight:700;color:var(--ink)}
-.st{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
-.st .d{width:9px;height:9px;border-radius:50%;background:#9ca3af}
-.st.open .d{background:#16a34a}.st.closed .d{background:#dc2626}
-.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:320px;background:var(--surface)}
-.map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-footer{background:var(--brand);color:var(--brandInk);padding:40px 0 110px;font-size:14.5px}
-footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer p{opacity:.75;max-width:60ch}
-footer b{font-family:var(--fd);font-size:22px;display:block;margin-bottom:4px}
-@media (min-width:861px){footer{padding-bottom:44px}}
-@media (max-width:600px){.form .row{grid-template-columns:1fr}}
-html:not(.js) .rv{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:10px;padding:10px;border-radius:18px;background:var(--brand);box-shadow:0 16px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s}
-.mbar.on{transform:none}.mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:15px}.mbar .ghost{color:var(--brandInk)}
-@media (max-width:860px){.mbar{display:flex}}.nv{background:var(--brand);color:var(--brandInk)}.nv .w{display:flex;justify-content:space-between;align-items:center;height:60px;white-space:nowrap;gap:12px}.nv b{font-family:var(--fd);font-size:22px}
-.srch{background:var(--brand);color:var(--brandInk);padding:20px 0 50px}.srch h1{font-size:clamp(34px,5.4vw,64px);max-width:18ch}
-.srch form{display:flex;gap:8px;margin-top:22px;max-width:640px}.srch input{flex:1;font:inherit;padding:15px 16px;border-radius:10px;border:0;min-width:0}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-30px}.cats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 10px 30px -20px rgba(0,0,0,.3)}
-.cats b{font-family:var(--fd);display:block;font-size:19px;margin-bottom:4px}
-.brands{display:flex;gap:30px;flex-wrap:wrap;align-items:center;font-family:var(--fd);font-size:30px;color:var(--muted)}
-.perks{display:grid;grid-template-columns:1fr 1fr;gap:14px}.perks div{border-radius:12px;padding:26px;background:var(--accent);color:var(--accentInk)}.perks div+div{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.perks b{font-family:var(--fd);font-size:26px;display:block}
-.pics{display:grid;grid-template-columns:2fr 1fr;gap:10px}.pics img{width:100%;height:100%;object-fit:cover;border-radius:10px;max-height:380px}
-.vis{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-@media(max-width:860px){.cats{grid-template-columns:1fr 1fr}.perks,.pics,.vis{grid-template-columns:1fr}.srch form{flex-direction:column}}</style></head><body>
+.demo{background:#0c0c0c;color:#d8d8d8;font:500 12.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 14px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:4px;font:800 16.5px/1 var(--fb);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease-out,background .15s}
+.btn:active{transform:scale(.97)}
+.cta{background:var(--red);color:#fff}.cta:hover{background:#b81e18}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.nv{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;border-bottom:5px solid var(--red)}
+.nv .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.logo{font:900 22px/1 var(--fb);text-decoration:none;text-transform:uppercase;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;background:var(--red);display:grid;place-items:center;font-style:normal;border-radius:3px;font-size:17px}
+.nv nav{display:flex;gap:22px;font-weight:600;font-size:15px}
+.nv nav a{text-decoration:none;opacity:.8}.nv nav a:hover{opacity:1}
+.nv .btn{min-height:44px;padding:9px 16px;font-size:15.5px}
+@media(max-width:860px){.nv nav{display:none}}
+.hero .w>*{min-width:0}.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,7vw,80px)}
+.hero h1{font-size:clamp(44px,7vw,82px)}
+.hero h1 span{background:var(--yel);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .lead{margin:18px 0 22px;font-size:19px;color:var(--muted);max-width:38ch}
+.ask{display:flex;gap:8px;background:var(--surface);border:2px solid var(--ink);border-radius:6px;padding:6px;max-width:520px}
+.ask input{flex:1;min-width:0;border:0;font:500 17px var(--fb);padding:10px 10px;background:transparent;color:var(--ink);min-height:44px}
+.ask .btn{min-height:46px;padding:10px 18px}
+.hero .rate{margin-top:18px;font-size:15px;color:var(--muted)}.hero .rate b{color:var(--ink)}
+.hero figure{position:relative}
+.hero img{border-radius:6px;aspect-ratio:1;object-fit:cover;width:100%}
+.hero figcaption{position:absolute;left:0;bottom:16px;background:var(--yel);font-weight:800;padding:8px 14px;font-size:14.5px}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}.hero img{aspect-ratio:4/3}}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:2px solid var(--ink)}
+.cats button{background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;padding:20px 16px 20px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:84px}
+.cats button:hover h3{color:var(--redText)}
+.cats p{font-size:15px;color:var(--muted);margin-top:4px}
+.cats span.ar{font-weight:900;color:var(--redText);font-size:20px}
+@media(max-width:860px){.cats{grid-template-columns:1fr}}
+.brands{background:var(--ink);color:#fff}
+.brands .k{color:var(--yel)}
+.blist{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.blist span{border:2px solid #444;padding:12px 20px;font-weight:900;font-size:22px;letter-spacing:-.01em;text-transform:uppercase}
+.brands .muted{color:#b9b4ad}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.perks div{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--red);padding:20px}
+.perks p{font-size:15.5px;color:var(--muted);margin-top:6px}
+@media(max-width:860px){.perks{grid-template-columns:1fr}}
+.rv3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.rv3 figure{background:var(--surface);border:1px solid var(--line);padding:22px;margin:0;display:flex;flex-direction:column}
+.rv3 blockquote{margin:10px 0 14px;font-size:17px}
+.rv3 figcaption{margin-top:auto;font-size:14.5px;color:var(--muted)}
+.stars{color:var(--redText);letter-spacing:2px}
+@media(max-width:860px){.rv3{grid-template-columns:1fr}}
+.visit .w{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);padding:24px}
+.hrs{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:16.5px;font-variant-numeric:tabular-nums}
+.hrs td{padding:9px 0;border-bottom:1px solid var(--line)}.hrs td:last-child{text-align:right}
+.hrs tr.today td{font-weight:800}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+.st .d{width:9px;height:9px;border-radius:50%;background:#aaa}.st.open .d{background:#2f8f4e}.st.closed .d{background:#c0392b}
+.acts2{display:flex;gap:10px;flex-wrap:wrap}
+.map{overflow:hidden;border:1px solid var(--line);aspect-ratio:1}
+.map iframe{width:100%;height:100%;border:0}
+@media(max-width:860px){.visit .w{grid-template-columns:1fr}.map{aspect-ratio:4/3}}
+footer{background:var(--ink);color:#b9b4ad;padding:40px 0;font-size:14.5px}
+footer .w{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+footer a{color:#fff}
+footer .legal{grid-column:1/-1;border-top:1px solid #333;padding-top:16px;font-size:13px}
+@media(max-width:860px){footer .w{grid-template-columns:1fr}footer{padding-bottom:120px}}
+.mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:none;gap:8px;padding:8px;border-radius:8px;background:rgba(21,21,21,.97);box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.mbar.on{transform:none}
+.mbar .btn{flex:1;min-height:46px;font-size:15.5px}
+.mbar .ghost{color:#fff}
+@media(max-width:860px){.mbar{display:flex}}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+</style></head><body>
 <div class="demo"><b>Demo</b> preparada por HexDrifter · No es la web oficial de Ferretería Avenida</div>
-<nav class="nv"><div class="w"><b>Ferretería Avenida</b><a href="tel:+34614948070" style="font-weight:700">614 94 80 70</a></div></nav>
-<header class="srch"><div class="w"><h1>Y esa pieza rara que no encuentras, pregúntanos.</h1><p style="opacity:.85;margin-top:10px">Herramienta de marca, pintura, tornillería y esas piezas raras que no encuentras en otro sitio. Factura al momento y reparto el mismo día.</p>
-<form data-wa="34614948070" data-intro="Hola, ¿tenéis esto?"><input name="Busco" placeholder="¿Qué estás buscando?" aria-label="Qué estás buscando"><button class="btn cta" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Preguntar</button></form>
-<p class="note" style="color:inherit;opacity:.75">Te contestamos por WhatsApp si lo tenemos. <b>4,5 ★</b> · 398 opiniones en Google</p></div></header>
-<div class="w"><div class="cats"><div class="rv"><b>Herramienta</b><span class="muted">Eléctrica y manual, de marca</span></div><div class="rv"><b>Brocas y extractores</b><span class="muted">Incluidas brocas a izquierdas</span></div><div class="rv"><b>Tornillería</b><span class="muted">Fijaciones y tacos, también suelto</span></div><div class="rv"><b>Pintura</b><span class="muted">Para casa y obra</span></div><div class="rv"><b>Fontanería</b><span class="muted">Piezas y recambios</span></div><div class="rv"><b>Electricidad</b><span class="muted">Cable, enchufes y más</span></div></div></div>
-<section><div class="w"><h2>Marcas para profesionales</h2><div class="brands"><span>Knipex</span><span>Facom</span></div><p class="note">Marcas que mencionan los clientes en Google. En la web final irían todas las que trabajáis.</p></div></section>
-<section style="padding-top:0"><div class="w perks"><div><b>Reparto el mismo día</b>Te lo llevamos a casa o a la obra.</div><div><b>Factura al momento</b>Para autónomos y empresas, en el mostrador.</div></div></section>
-<section style="padding-top:0"><div class="w pics"><img src="img/ferreteria-hero.webp" alt="Ferretería Avenida" loading="lazy"><img src="img/ferreteria-a.webp" alt="Herramienta profesional" loading="lazy"></div></section>
-<section style="background:var(--surface)"><div class="w vis"><div><h2>Pásate por la tienda</h2><blockquote style="margin-bottom:18px">«La única ferretería que encontré que tenía brocas a izquierdas para sacar tuercas rotas!» <cite>sr quemado, en Google</cite></blockquote><span class="st"><span class="d"></span><span>Horario</span></span><div style="height:10px"></div><table class="hrs"><tr data-d="0,1,2,3,4"><td>Lunes a viernes</td><td>09:00–14:00 · 16:30–20:00</td></tr><tr data-d="5"><td>Sábado</td><td>09:00–14:00</td></tr><tr data-d="6"><td>Domingo</td><td>Cerrado</td></tr></table><p style="margin-top:12px">Av. del Alcalde Antonio Chapado</p><div style="margin-top:14px"><a class="btn cta" href="https://www.google.com/maps/search/?api=1&query=Ferreter%C3%ADa%20Avenida%2C%20Av.%20del%20Alcalde%20Antonio%20Chapado%2C%2028330%20San%20Mart%C3%ADn%20de%20la%20Vega%2C%20Madrid" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Cómo llegar</a></div></div><div class="map"><iframe loading="lazy" title="Mapa de Ferretería Avenida" src="https://maps.google.com/maps?q=Ferreter%C3%ADa%20Avenida%2C%20Av.%20del%20Alcalde%20Antonio%20Chapado%2C%2028330%20San%20Mart%C3%ADn%20de%20la%20Vega%2C%20Madrid&z=16&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section>
-<footer><div class="w"><div><b>Ferretería Avenida</b><p>Av. del Alcalde Antonio Chapado, 28330 San Martín de la Vega, Madrid · 614 94 80 70</p></div>
-<p>Demo hecha por HexDrifter con datos públicos de Google Maps. Fotos de ejemplo de Unsplash: en la web final irían las fotos reales del local.</p></div></footer><div class="mbar"><a class="btn cta" href="https://wa.me/34614948070?text=Hola%2C%20%C2%BFten%C3%A9is%20esto%3F%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>¿Lo tenéis?</a><a class="btn ghost" href="tel:+34614948070"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a></div>
+
+<header class="nv"><div class="w"><a class="logo" href="#top"><i aria-hidden="true">⚒</i>Ferretería Avenida</a>
+<nav aria-label="Secciones"><a href="#secciones">Qué tenemos</a><a href="#marcas">Marcas</a><a href="#opiniones">Opiniones</a><a href="#visitanos">Horario</a></nav>
+<button class="btn cta" type="button" data-bk>¿Lo tenéis?</button></div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+<div><span class="k">Ferretería · San Martín de la Vega</span>
+<h1>Esa pieza rara que nadie tiene, <span>pregúntanos.</span></h1>
+<p class="lead">Herramienta de marca, tornillería, pintura, fontanería y electricidad. Si no lo tenemos, te lo pedimos.</p>
+<form class="ask" data-intro aria-label="Preguntar si lo tenéis"><input name="Busco" placeholder="Ej.: broca a izquierdas de 8 mm" aria-label="¿Qué buscas?" maxlength="120"><button class="btn cta" type="submit">Preguntar</button></form>
+<p class="rate"><b>4,5 ★</b> · 398 opiniones en Google</p></div>
+<figure><img src="img/fe-tienda.webp" width="960" height="757" alt="Interior de Ferretería Avenida con estanterías llenas de herramienta, ropa de trabajo y productos" fetchpriority="high"><figcaption>Tienen de todo</figcaption></figure>
+</div></section>
+
+<section id="secciones" style="padding-top:0"><div class="w">
+<span class="k">Qué tenemos</span><h2>De la broca al bote de pintura.</h2>
+<div class="cats">
+<button type="button" data-bk><div><h3>Herramienta</h3><p>Eléctrica y manual, de marca</p></div><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" data-bk><div><h3>Brocas y extractores</h3><p>Incluidas brocas a izquierdas</p></div><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" data-bk><div><h3>Tornillería</h3><p>Fijaciones y tacos</p></div><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" data-bk><div><h3>Pintura</h3><p>Para casa y obra</p></div><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" data-bk><div><h3>Fontanería</h3><p>Piezas y recambios</p></div><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" data-bk><div><h3>Ropa de trabajo</h3><p>Y mochilas de herramientas</p></div><span class="ar" aria-hidden="true">→</span></button>
+</div></div></section>
+
+<section class="brands" id="marcas"><div class="w">
+<span class="k">Marcas</span><h2>Marcas de profesional.</h2>
+<div class="blist"><span>Knipex</span><span>Facom</span><span>Victorinox</span><span>Specol</span></div>
+<p class="muted note">Las que citan sus clientes y las que se ven en su tienda.</p>
+</div></section>
+
+<section><div class="w">
+<div class="perks">
+<div class="rv"><h3>Te asesoramos</h3><p>Cuéntanos el trabajo y te decimos qué te hace falta.</p></div>
+<div class="rv"><h3>Factura al momento</h3><p>Para autónomos y empresas, en el mostrador.</p></div>
+<div class="rv"><h3>A domicilio</h3><p>Pregunta y te lo llevamos. Pago en efectivo o con tarjeta.</p></div>
+</div></div></section>
+
+<section id="opiniones" style="padding-top:0"><div class="w">
+<span class="k">Opiniones</span><h2>Lo que dicen en Google.</h2>
+<div class="rv3">
+<figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«La única ferretería que encontré después de medio día buscando que tenía brocas a izquierdas. Tienen de todo y de calidad.»</blockquote><figcaption>Cliente · en Google</figcaption></figure>
+<figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Tienen de todo. Muy atentos y serviciales. Aceptan efectivo y tarjetas. Hacen factura en el momento.»</blockquote><figcaption>Chema · en Google</figcaption></figure>
+<figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Buena ferretería pues tiene prácticamente de todo. Te asesoran y son muy trabajadores.»</blockquote><figcaption>Eduardo · en Google</figcaption></figure>
+</div>
+<p style="margin-top:20px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Ferreter%C3%ADa%20Avenida%2C%20Av.%20del%20Alcalde%20Antonio%20Chapado%2C%2028330%20San%20Mart%C3%ADn%20de%20la%20Vega%2C%20Madrid" target="_blank" rel="noopener">Ver las 398 opiniones</a></p>
+</div></section>
+
+<section class="visit" id="visitanos" style="padding-top:0"><div class="w">
+<div class="card rv"><span class="k">Horario</span><h3>Av. del Alcalde Antonio Chapado</h3>
+<p class="st" style="margin-top:10px"><span class="d"></span><span>Horario</span></p>
+<table class="hrs"><tr data-d="0,1,2,3,4"><td>Lunes a viernes</td><td>09:00–14:00 · 16:30–20:00</td></tr><tr data-d="5"><td>Sábado</td><td>09:00–14:00</td></tr><tr data-d="6"><td>Domingo</td><td>Cerrado</td></tr></table>
+<div class="acts2"><a class="btn cta" href="tel:+34614948070">Llamar · 614 94 80 70</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Ferreter%C3%ADa%20Avenida%2C%20Av.%20del%20Alcalde%20Antonio%20Chapado%2C%2028330%20San%20Mart%C3%ADn%20de%20la%20Vega%2C%20Madrid" target="_blank" rel="noopener">Cómo llegar</a></div>
+<p class="note">En festivos el horario puede cambiar.</p></div>
+<div class="map"><iframe loading="lazy" title="Mapa de Ferretería Avenida" src="https://maps.google.com/maps?q=Ferreter%C3%ADa%20Avenida%2C%20San%20Mart%C3%ADn%20de%20la%20Vega&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+<div><b style="color:#fff;font-size:20px;font-weight:900;text-transform:uppercase">Ferretería Avenida</b><p style="margin-top:8px">Ferretería en San Martín de la Vega.</p></div>
+<div><p><a href="tel:+34614948070">614 94 80 70</a> · <a href="https://wa.me/34614948070" target="_blank" rel="noopener">WhatsApp</a></p><p>Av. del Alcalde Antonio Chapado<br>28330 San Martín de la Vega, Madrid</p></div>
+<p class="legal">Demo hecha por HexDrifter con datos públicos de Google Maps. Foto de su ficha de Google.</p>
+</div></footer>
+
+<div class="mbar"><button class="btn cta" type="button" data-bk>¿Lo tenéis?</button><a class="btn ghost" href="tel:+34614948070">Llamar</a></div>
+
 <script>
-(function(){var H=[["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00"], []];var n=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"}));var d=(n.getDay()+6)%7,m=n.getHours()*60+n.getMinutes();
+(function(){var H=[["09:00-14:00","16:30-20:00"],["09:00-14:00","16:30-20:00"],["09:00-14:00","16:30-20:00"],["09:00-14:00","16:30-20:00"],["09:00-14:00","16:30-20:00"],["09:00-14:00"],[]];
+var n=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"}));var d=(n.getDay()+6)%7,m=n.getHours()*60+n.getMinutes();
 function p(t){var a=t.split(":");return +a[0]*60+ +a[1]}
-function inR(day,min){var iv=H[day];if(!iv)return null;for(var i=0;i<iv.length;i++){var r=iv[i].split("-"),a=p(r[0]),b=p(r[1]);if(b<=a)b+=1440;if(min>=a&&min<b)return r[1]}return false}
-var r=inR(d,m),r2=inR((d+6)%7,m+1440);if(!r&&r2)r=r2;
-document.querySelectorAll(".st").forEach(function(st){var tx=st.querySelector("span:last-child");if(H[d]===null&&!r){tx.textContent="Hoy: consultar horario"}else if(r){st.classList.add("open");tx.textContent="Abierto ahora, hasta las "+r}else{st.classList.add("closed");tx.textContent="Cerrado ahora"}});
+var r=false;(H[d]||[]).forEach(function(iv){var x=iv.split("-");if(m>=p(x[0])&&m<p(x[1]))r=x[1]});
+document.querySelectorAll(".st").forEach(function(st){var tx=st.querySelector("span:last-child");if(r){st.classList.add("open");tx.textContent="Abierto ahora, hasta las "+r}else{st.classList.add("closed");tx.textContent="Cerrado ahora"}});
 document.querySelectorAll("tr[data-d]").forEach(function(tr){if(tr.dataset.d.split(",").indexOf(String(d))>-1)tr.classList.add("today")});
-document.querySelectorAll("form[data-wa]").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();if(f.dataset.tel){location.href="tel:"+f.dataset.tel;return}var t=f.dataset.intro+"\n";f.querySelectorAll("[name]").forEach(function(el){if(el.value)t+="· "+el.name+": "+el.value+"\n"});window.open("https://wa.me/"+f.dataset.wa+"?text="+encodeURIComponent(t),"_blank","noopener")})});
-document.querySelectorAll("[data-tabs]").forEach(function(g){var bs=g.querySelectorAll("[role=tab]"),ps=g.querySelectorAll("[role=tabpanel]");bs.forEach(function(b,i){b.addEventListener("click",function(){bs.forEach(function(x,j){x.setAttribute("aria-selected",i==j);ps[j].hidden=i!=j})})})});
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}else document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
-var mb=document.querySelector(".mbar");if(mb){function tg(){mb.classList.toggle("on",scrollY>window.innerHeight*.6)}addEventListener("scroll",tg,{passive:true});tg()}
+var mb=document.querySelector(".mbar");function tg(){mb.classList.toggle("on",scrollY>window.innerHeight*.6)}addEventListener("scroll",tg,{passive:true});tg();
 })();
-</script><script>window.BK={"kind": "tienda", "name": "Ferretería Avenida", "short": "Ferretería Avenida", "tel": "+34614948070", "wa": "34614948070", "addr": "Av. del Alcalde Antonio Chapado, 28330 San Martín de la Vega, Madrid", "H": [["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00"], []], "modes": ["Solo saber si lo hay", "Apartádmelo y paso", "Pedidlo si no lo hay"], "chips": ["Copia de llave", "Cortar a medida", "Necesito consejo"]};</script><script src="reserva.js" defer></script>
+</script>
+<script>window.BK={"kind": "tienda", "name": "Ferretería Avenida", "short": "Ferretería Avenida", "tel": "+34614948070", "wa": "34614948070", "addr": "Av. del Alcalde Antonio Chapado, 28330 San Martín de la Vega, Madrid", "H": [["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00", "16:30-20:00"], ["09:00-14:00"], []], "modes": ["Solo saber si lo hay", "Apartádmelo y paso", "Pedidlo si no lo hay"], "chips": ["Copia de llave", "Cortar a medida", "Necesito consejo"]};</script><script src="reserva.js" defer></script>
 </body></html>
