@@ -71,8 +71,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .svc ul{list-style:none;columns:2;column-gap:28px}
 .svc li{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-weight:600}
 .svc li small{font-weight:400;color:var(--muted);font-size:14px;text-align:right}
-@media(max-width:820px){.svc .w{grid-template-columns:1fr}.svc ul{columns:1}}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+@media(max-width:820px){.svc .w{grid-template-columns:1fr}.svc ul{columns:2;column-gap:16px}.svc li{flex-direction:column;gap:2px;padding:11px 0}.svc li small{text-align:left}}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);max-width:760px;gap:12px;margin-top:30px}
 .gal figure{margin:0;position:relative}
 .gal img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%}
 .gal figcaption{font-size:14px;color:var(--muted);margin-top:8px}
@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media(max-width:820px){.gal{grid-template-columns:1fr 1fr}}
 .rvw{background:var(--dark);color:var(--darkInk)}
 .rvw .k{color:var(--rose)}
-.rv3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.rv3{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px}
 .rv3 figure{border:1px solid #463c39;border-radius:16px;padding:22px;margin:0;display:flex;flex-direction:column}
 .rv3 blockquote{font-size:16px;margin:10px 0 14px}
 .rv3 figcaption{margin-top:auto;color:#bfb1ab;font-size:14px}
@@ -150,7 +150,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #463c39;padding-top:16px;fon
 <section class="svc" id="servicios"><div class="w">
 <div><span class="k">Servicios</span><h2>Lo de siempre, <em>bien hecho.</em></h2>
 <p class="muted" style="margin-top:14px">Te asesoramos antes de empezar, para que salgas con lo que de verdad te queda bien.</p>
-<p class="note">Precios en el salón. En la web final irían los suyos, para que sepas lo que pagas antes de venir.</p></div>
+<p class="note">Precios en el salón: pregunta sin compromiso al llamar.</p></div>
 <ul>
 <li>Corte de mujer<small>Con lavado y peinado</small></li>
 <li>Corte de hombre<small>Tijera o máquina</small></li>
@@ -168,26 +168,25 @@ footer .legal{grid-column:1/-1;border-top:1px solid #463c39;padding-top:16px;fon
 <span class="k">Trabajos</span><h2>El salón <em>y lo que sale de él.</em></h2>
 <div class="gal" id="gal">
 <figure class="rv"><img src="img/nl-local.webp" alt="Fachada de N&amp;L Style" loading="lazy"><figcaption>El salón, en la avenida</figcaption></figure>
-<div class="ph rv"><div><b>Antes y después</b>Aquí irían los cortes y colores de Natalia y Cris.</div></div>
 <figure class="rv"><img src="img/nl-salon.webp" width="900" height="1125" alt="Interior del salón: pared morada, lavacabezas y mostrador blanco" loading="lazy"><figcaption>Dentro: lavacabezas y mostrador</figcaption></figure>
 </div>
-<p class="note">Fotos de su ficha de Google. En la web final, fotos nuevas del salón y de sus trabajos: con el móvil y buena luz basta.</p>
+
 </div></section>
 
 <section class="rvw" id="opiniones"><div class="w">
 <span class="k">Opiniones</span><h2>Lo que dicen <em style="color:var(--rose)">en Google.</em></h2>
 <p style="margin-top:12px;color:#bfb1ab">4,7 ★ de media, con 100 opiniones.</p>
-<div class="rv3"><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Fui por primera vez antes de ayer con mi hija y la verdad salimos encantadas, además de ser súper simpáticas son cuidadosas con lo que hacen y el precio muy competitivo.»</blockquote><figcaption>Mariadelmar · en Google</figcaption></figure><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«En manos de Natalia sabes que siempre va a acertar, el corte o el color. Nunca hemos tenido ninguna queja, y además al mejor precio.»</blockquote><figcaption>Eva · en Google</figcaption></figure><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Voy desde Madrid sólo para cortarme el pelo. Las mejores peluqueras.»</blockquote><figcaption>Alberto · en Google</figcaption></figure><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Corte de caballero perfecto y depilación con cera cuidando el más mínimo detalle, RECOMENDABLE 100%»</blockquote><figcaption>Miguel Ángel · en Google</figcaption></figure><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Peinan muy bien. Puntuales con las citas. Muy delicadas, no dan tirones. Totalmente recomendable.»</blockquote><figcaption>Magda · en Google</figcaption></figure><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«La mejor peluquería de S. Martín de la Vega, profesionales, limpieza, atentas, puntuales, calidad, precio y un lugar agradable.»</blockquote><figcaption>Marga · en Google</figcaption></figure></div>
+<div class="rv3"><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Fui por primera vez antes de ayer con mi hija y la verdad salimos encantadas, además de ser súper simpáticas son cuidadosas con lo que hacen y el precio muy competitivo.»</blockquote><figcaption>Mariadelmar · en Google</figcaption></figure><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«En manos de Natalia sabes que siempre va a acertar, el corte o el color. Nunca hemos tenido ninguna queja, y además al mejor precio.»</blockquote><figcaption>Eva · en Google</figcaption></figure><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Voy desde Madrid sólo para cortarme el pelo. Las mejores peluqueras.»</blockquote><figcaption>Alberto · en Google</figcaption></figure><figure><p class="stars" aria-label="5 de 5 estrellas">★★★★★</p><blockquote>«Corte de caballero perfecto y depilación con cera cuidando el más mínimo detalle, RECOMENDABLE 100%»</blockquote><figcaption>Miguel Ángel · en Google</figcaption></figure></div>
 <a class="btn ghost" href="https://www.google.com/maps/place/N%26L+Style/@40.2148918,-3.577791,17z/data=!4m8!3m7!1s0xd421781c6251a27:0x57d527642a8299!8m2!3d40.2148918!4d-3.577791!9m1!1b1!16s%2Fg%2F1tksk2lq?hl=es" target="_blank" rel="noopener">Ver todas en Google</a>
 </div></section>
 
 <section><div class="w faq">
 <span class="k">Antes de venir</span><h2>Preguntas <em>frecuentes.</em></h2>
 <div style="margin-top:22px">
-<details><summary>¿Hace falta pedir cita?</summary><p>Es lo mejor, sobre todo para color y mechas. Llama al 918 09 31 97 y os buscáis hueco. Si pasas por delante, pregunta: a veces hay sitio.</p></details>
+<details><summary>¿Hace falta pedir cita?</summary><p>Es lo mejor, sobre todo para color y mechas. Llámanos al 918 09 31 97 y te buscamos hueco. Si pasas por delante, pregunta: a veces hay sitio.</p></details>
 <details><summary>¿Cortáis a niños?</summary><p>Sí. Los peques vienen a gusto: con calma y sin tirones.</p></details>
 <details><summary>¿Qué días abrís?</summary><p>Lunes, martes, jueves y viernes, mañana y tarde. Sábados por la mañana. Miércoles y domingos, cerrado.</p></details>
-<details><summary>¿Se puede pagar con tarjeta?</summary><p>Pregúntalo al llamar. En la web final iría confirmado.</p></details>
+<details><summary>¿Se puede pagar con tarjeta?</summary><p>Pregúntanos al llamar y te lo confirmamos.</p></details>
 </div></div></section>
 
 <section class="visit" id="visitanos" style="padding-top:0"><div class="w">
@@ -196,7 +195,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #463c39;padding-top:16px;fon
 <table class="hrs"><tr data-d="0,1"><td>Lunes y martes</td><td>10:00–14:00 · 16:00–20:00</td></tr><tr data-d="2"><td>Miércoles</td><td>Cerrado</td></tr><tr data-d="3,4"><td>Jueves y viernes</td><td>10:00–14:00 · 16:00–20:00</td></tr><tr data-d="5"><td>Sábado</td><td>10:00–14:00</td></tr><tr data-d="6"><td>Domingo</td><td>Cerrado</td></tr></table>
 <p class="muted" style="font-size:15px;margin-bottom:16px">Av. Comunidad de Madrid, 75 · 28330 San Martín de la Vega</p>
 <div class="acts2"><a class="btn cta" href="tel:+34918093197">Llamar · 918 09 31 97</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=N%26L%20Style%2C%20Av.%20Comunidad%20de%20Madrid%2C%2075%2C%2028330%20San%20Mart%C3%ADn%20de%20la%20Vega%2C%20Madrid" target="_blank" rel="noopener">Cómo llegar</a></div>
-<p class="note">Horario de su ficha de Google. En la web final, el que confirmen ellas.</p></div>
+<p class="note">En festivos el horario puede cambiar: llama antes.</p></div>
 <div class="map"><iframe loading="lazy" title="Mapa de N&amp;L Style" src="https://maps.google.com/maps?q=N%26L%20Style%2C%20Av.%20Comunidad%20de%20Madrid%2075%2C%20San%20Mart%C3%ADn%20de%20la%20Vega&amp;z=16&amp;output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </div></section>
 </main>
@@ -204,7 +203,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #463c39;padding-top:16px;fon
 <footer><div class="w">
 <div><a class="logo" href="#top">N&amp;L Style</a><p style="margin-top:8px">Peluquería de Natalia y Cris en San Martín de la Vega.</p></div>
 <div><p><a href="tel:+34918093197">918 09 31 97</a></p><p>Av. Comunidad de Madrid, 75<br>28330 San Martín de la Vega, Madrid</p></div>
-<p class="legal">Demo hecha por HexDrifter con datos públicos de su ficha de Google Maps. La ficha aún no está verificada por el negocio: con la web, se reclama y se mantienen al día horario, fotos y teléfono. Foto de la fachada publicada en Instagram por Salvello.</p>
+<p class="legal">Demo hecha por HexDrifter con datos públicos de Google Maps. Foto de la fachada publicada en Instagram por Salvello.</p>
 </div></footer>
 
 <div class="mbar"><button class="btn cta" type="button" data-bk>Pedir cita</button><a class="btn ghost" href="tel:+34918093197">Llamar</a></div>
@@ -220,5 +219,5 @@ if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){
 var mb=document.querySelector(".mbar");function tg(){mb.classList.toggle("on",scrollY>window.innerHeight*.6)}addEventListener("scroll",tg,{passive:true});tg();
 })();
 </script>
-<script>window.BK={"kind":"cita","name":"N&L Style","short":"N&L Style","tel":"+34918093197","wa":null,"addr":"Av. Comunidad de Madrid, 75, 28330 San Martín de la Vega","H":[["10:00-14:00","16:00-20:00"],["10:00-14:00","16:00-20:00"],[],["10:00-14:00","16:00-20:00"],["10:00-14:00","16:00-20:00"],["10:00-14:00"],[]],"slotDur":30,"services":["Corte de mujer","Corte de hombre","Corte infantil","Color y mechas","Peinado","Tratamiento","Depilación con cera"],"chips":["Primera vez","Pelo largo","Viene con niño","Para un evento"],"notePh":"Lo que quieres hacerte, si traes foto de referencia…"};</script><script src="reserva.js" defer></script>
+<script>window.BK={"api":{"base":"https://reservas-hex.pages.dev","business":"nl-style","privacy":"https://reservas-hex.pages.dev/privacidad.html","demo":true},"kind":"cita","name":"N&L Style","short":"N&L Style","tel":"+34918093197","wa":null,"addr":"Av. Comunidad de Madrid, 75, 28330 San Martín de la Vega","H":[["10:00-14:00","16:00-20:00"],["10:00-14:00","16:00-20:00"],[],["10:00-14:00","16:00-20:00"],["10:00-14:00","16:00-20:00"],["10:00-14:00"],[]],"slotDur":30,"services":["Corte de mujer","Corte de hombre","Corte infantil","Color y mechas","Peinado","Tratamiento","Depilación con cera"],"chips":["Primera vez","Pelo largo","Viene con niño","Para un evento"],"notePh":"Lo que quieres hacerte, si traes foto de referencia…"};</script><script src="reserva.js" defer></script>
 </body></html>
