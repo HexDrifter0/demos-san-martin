@@ -212,6 +212,8 @@
       '<p class="bk-tip">' + (ok ? "Tu " + esc(T.what) + " está confirmada." : esc(C.short || C.name) + " ya la tiene en su panel y te avisa para confirmarla.") + "</p>" +
       (cal ? '<button class="bk-go bk-cal" type="button">Añadir a mi calendario</button>' : "") +
       '<a class="bk-go alt" href="' + esc(link) + '" target="_blank" rel="noopener">Ver o cancelar</a>' +
+      '<a class="bk-go alt bk-wa" href="https://wa.me/?text=' + encodeURIComponent((K === "mesa" ? "Mi reserva" : K === "encargo" ? "Mi encargo" : "Mi cita") + " en " + C.name + ":\n" + lines().filter(function (l) { return l[0] !== "Nombre" && l[0] !== "Teléfono"; }).map(function (l) { return "• " + l[0] + ": " + l[1]; }).join("\n") + (C.addr ? "\n" + C.addr : "") + "\nVer o cancelar: " + link) + '" target="_blank" rel="noopener">Enviármelo por WhatsApp</a>' +
+      (C.wa ? '<a class="bk-go alt" href="https://wa.me/' + encodeURIComponent(C.wa) + "?text=" + encodeURIComponent("Hola, acabo de " + (K === "mesa" ? "reservar" : K === "encargo" ? "hacer un encargo" : "pedir cita") + " desde la web (ref. " + String(r.id).slice(0, 6).toUpperCase() + "): " + nice(st.date) + (st.time ? " a las " + st.time : "") + ", a nombre de " + st.name + ".") + '" target="_blank" rel="noopener">Escribir a ' + esc(C.short || C.name) + "</a>" : "") +
       '<p class="bk-note">Guarda el enlace de «Ver o cancelar»: sirve para anularla sin llamar.' + (C.api.demo ? " Esto es una demo: la " + esc(T.what) + " ha llegado de verdad al panel de prueba del negocio." : "") + "</p>";
     $(".bk-x").onclick = close;
     var c = $(".bk-cal");
