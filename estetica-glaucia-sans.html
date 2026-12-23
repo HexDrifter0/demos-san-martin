@@ -37,7 +37,7 @@ section{padding:clamp(56px,9vw,100px) 0}
 .btn:active{transform:scale(.97)}
 .cta{background:var(--ink);color:#fff}.cta:hover{background:#3a332b}
 .gold{background:var(--gold);color:#fff}
-.ghost{border-color:currentColor;background:transparent;color:inherit}
+.ghost{border-color:currentColor;background:var(--surface);color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .nv{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nv .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
@@ -105,7 +105,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #34302a;padding-top:16px;fon
 .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:none;gap:8px;padding:8px;border-radius:999px;background:rgba(28,25,21,.96);box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .mbar.on{transform:none}
 .mbar .btn{flex:1;min-height:46px;font-size:15.5px}
-.mbar .ghost{color:#f2ebe0}
+.mbar .ghost{background:var(--surface);color:var(--ink)}
 @media(max-width:860px){.mbar{display:flex}}
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out}
 .js .rv.in{opacity:1;transform:none}

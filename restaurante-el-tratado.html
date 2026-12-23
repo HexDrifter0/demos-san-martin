@@ -36,7 +36,7 @@ section{padding:clamp(56px,9vw,100px) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:8px;font:700 16.5px/1 var(--fb);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease-out,background .15s}
 .btn:active{transform:scale(.97)}
 .cta{background:var(--accent);color:#fff}.cta:hover{background:#962f25}
-.ghost{border-color:currentColor;background:transparent;color:inherit}
+.ghost{border-color:currentColor;background:var(--surface);color:var(--ink)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .nv{position:sticky;top:0;z-index:50;background:var(--wine);color:var(--wineInk)}
 .nv .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .rv3 blockquote{margin:10px 0 14px;font-size:17px}
 .rv3 figcaption{margin-top:auto;font-size:14.5px;opacity:.75}
 .stars{color:var(--gold);letter-spacing:2px}
-.rvw .ghost{margin-top:22px;color:var(--wineInk)}
+.rvw .ghost{margin-top:22px;color:var(--ink);background:var(--surface)}
 @media(max-width:860px){.rv3{grid-template-columns:1fr}}
 .visit .w{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
@@ -108,7 +108,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid #45372e;padding-top:16px;fon
 .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:none;gap:8px;padding:8px;border-radius:14px;background:rgba(94,26,29,.97);box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .mbar.on{transform:none}
 .mbar .btn{flex:1;min-height:46px;font-size:15.5px}
-.mbar .ghost{color:var(--wineInk)}
+.mbar .ghost{background:var(--surface);color:var(--ink)}
 @media(max-width:860px){.mbar{display:flex}}
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out}
 .js .rv.in{opacity:1;transform:none}

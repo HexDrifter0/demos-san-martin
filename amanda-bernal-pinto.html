@@ -21,7 +21,7 @@ section{padding:clamp(56px,8vw,100px) 0}
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;flex:none}
 .cta{background:var(--accent);color:var(--accentInk)}
-.ghost{border:1.5px solid currentColor;background:transparent;color:inherit}
+.ghost{border:1.5px solid currentColor;background:var(--surface);color:var(--ink)}
 .muted{color:var(--muted)}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
 .form{display:grid;gap:14px}
@@ -49,7 +49,7 @@ footer b{font-family:var(--fd);font-size:22px;display:block;margin-bottom:4px}
 html:not(.js) .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:10px;padding:10px;border-radius:18px;background:var(--brand);box-shadow:0 16px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s}
-.mbar.on{transform:none}.mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:15px}.mbar .ghost{color:var(--brandInk)}
+.mbar.on{transform:none}.mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:15px}.mbar .ghost{background:var(--surface);color:var(--ink)}
 @media (max-width:860px){.mbar{display:flex}}.mast{border-bottom:1px solid var(--ink);padding:18px 22px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.02em}
 .ed{display:grid;grid-template-columns:1.3fr 1fr;gap:0;border-bottom:1px solid var(--ink)}
 .ed h1{font-size:clamp(56px,10vw,132px);font-weight:400;line-height:.92;padding:clamp(30px,5vw,60px) 22px}
@@ -62,7 +62,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 @media(max-width:860px){.ed,.duo{grid-template-columns:1fr}.ed .r{border-left:0;border-top:1px solid var(--ink)}.acc ul{columns:1}}h1,h2,h3{font-weight:400}</style></head><body>
 <div class="demo"><b>Demo</b> preparada por HexDrifter · No es la web oficial de Amanda Bernal</div>
 <div class="mast"><span>Amanda Bernal Hairstyle</span><span>Pinto · Con cita</span></div>
-<header class="ed"><h1>Color que se nota.</h1><div class="r"><img src="img/amanda-hero.webp" alt="Amanda Bernal Hairstyle" fetchpriority="high"><p>Mechas, balayage, color, tratamientos, extensiones y alisados en la avenida de España. Con cita previa.<br><span class="note"><b>4,3 ★</b> · 331 opiniones en Google</span></p></div></header>
+<header class="ed"><div><h1>Color que se nota.</h1><div style="display:flex;gap:10px;flex-wrap:wrap;padding:0 22px 28px"><a class="btn cta" href="tel:+34912639588">Pide tu cita</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Amanda%20Bernal%20Hairstyle%2C%20Av.%20de%20Espa%C3%B1a%2C%2014%2C%2028320%20Pinto%2C%20Madrid">Cómo llegar</a></div></div><div class="r"><img src="img/amanda-hero.webp" alt="Amanda Bernal Hairstyle" fetchpriority="high"><p>Mechas, balayage, color, tratamientos, extensiones y alisados en la avenida de España. Con cita previa.<br><span class="note"><b>4,3 ★</b> · 331 opiniones en Google</span></p></div></header>
 <section><div class="w acc"><h2>Servicios</h2>
 <details open><summary>Color</summary><ul><li>Mechas</li><li>Balayage</li><li>Tonos y color</li></ul></details>
 <details><summary>Cuidado y forma</summary><ul><li>Tratamientos capilares</li><li>Extensiones</li><li>Alisado</li><li>Ondas</li><li>Novias</li></ul></details>

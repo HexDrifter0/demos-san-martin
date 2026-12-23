@@ -21,7 +21,7 @@ section{padding:clamp(56px,8vw,100px) 0}
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;flex:none}
 .cta{background:var(--accent);color:var(--accentInk)}
-.ghost{border:1.5px solid currentColor;background:transparent;color:inherit}
+.ghost{border:1.5px solid currentColor;background:var(--surface);color:var(--ink)}
 .muted{color:var(--muted)}
 .note{font-size:14px;color:var(--muted);margin-top:14px}
 .form{display:grid;gap:14px}
@@ -49,7 +49,7 @@ footer b{font-family:var(--fd);font-size:22px;display:block;margin-bottom:4px}
 html:not(.js) .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;gap:10px;padding:10px;border-radius:18px;background:var(--brand);box-shadow:0 16px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s}
-.mbar.on{transform:none}.mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:15px}.mbar .ghost{color:var(--brandInk)}
+.mbar.on{transform:none}.mbar .btn{flex:1;min-height:48px;padding:0 10px;font-size:15px}.mbar .ghost{background:var(--surface);color:var(--ink)}
 @media (max-width:860px){.mbar{display:flex}}.nv{position:sticky;top:0;z-index:20;background:var(--brand);color:var(--brandInk)}.nv .w{display:flex;justify-content:space-between;align-items:center;height:58px}
 .nv b{font-family:var(--fd);font-size:22px}.nv a.btn{min-height:40px;font-size:14px;padding:0 14px}
 .hero{padding:clamp(36px,6vw,70px) 0 0}.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
